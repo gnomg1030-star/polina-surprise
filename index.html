@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для Полины 💗</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  background: linear-gradient(160deg, #fff1f5, #f8dce8, #fff7f0);
+  color: #85445f;
+  text-align: center;
+}
+
+.container {
+  max-width: 430px;
+  margin: auto;
+  padding: 45px 22px;
+}
+
+.flowers {
+  font-size: 45px;
+  margin: 20px;
+  animation: float 3s ease-in-out infinite;
+}
+
+h1 {
+  font-size: 37px;
+  color: #bd6387;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  font-size: 17px;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+.card {
+  background: rgba(255,255,255,.75);
+  border: 1px solid #f4c9d9;
+  border-radius: 25px;
+  padding: 25px 18px;
+  box-shadow: 0 10px 30px #d99ab333;
+  margin: 20px 0;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 16px 22px;
+  width: 100%;
+  margin: 9px 0;
+  background: #d987a8;
+  color: white;
+  font-size: 16px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+.message {
+  display: none;
+  background: #fff8fb;
+  border-radius: 18px;
+  padding: 20px;
+  margin-top: 18px;
+  line-height: 1.8;
+  animation: appear .5s ease;
+}
+
+.footer {
+  margin-top: 35px;
+  font-size: 14px;
+  color: #b77b96;
+}
+
+@keyframes float {
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <div class="flowers">🌷 🌸 🌷</div>
+
+  <h1>Для Полины</h1>
+
+  <p class="subtitle">
+    Я приготовил для тебя кое-что особенное...<br>
+    Эта маленькая страничка создана с теплом 💗
+  </p>
+
+  <div class="card">
+    <h2>Маленький сюрприз ✨</h2>
+
+    <p>Здесь спрятано несколько приятных слов для тебя.</p>
+
+    <button onclick="showMessage('letter')">
+      💌 Открыть письмо
+    </button>
+
+    <div class="message" id="letter">
+      Полина, ты очень дорогой человек.
+      Пусть каждый твой день будет наполнен
+      улыбками, цветами и счастливыми моментами. ❤️
+    </div>
+
+    <button onclick="showMessage('gift')">
+      🎁 Ещё один сюрприз
+    </button>
+
+    <div class="message" id="gift">
+      А вот и сюрприз! 🌸
+
+      <br><br>
+
+      Помни, что ты особенная.
+      И эта страничка — маленькое напоминание об этом. 💗
+    </div>
+  </div>
+
+  <div class="flowers">🌸 💗 🌸</div>
+
+  <div class="footer">
+    Создано специально для тебя ❤️
+  </div>
+
+</div>
+
+<script>
+const tg = window.Telegram?.WebApp;
+
+if (tg) {
+  tg.ready();
+  tg.expand();
+}
+
+function showMessage(id) {
+  const element = document.getElementById(id);
+
+  element.style.display =
+    element.style.display === "block" ? "none" : "block";
+}
+</script>
+
+</body>
+</html>
